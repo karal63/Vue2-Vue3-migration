@@ -1,7 +1,7 @@
 <template>
     <v-app>
-        <Navbar/>
-        <router-view/>
+        <Navbar />
+        <router-view />
     </v-app>
 </template>
 
@@ -9,9 +9,9 @@
 import Navbar from "@/components/Navbar";
 
 export default {
-    name: 'App',
+    name: "App",
     components: {
-        Navbar
-    }
+        Navbar,
+    },
 };
 </script>
