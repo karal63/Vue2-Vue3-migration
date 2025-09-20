@@ -1,37 +1,31 @@
 <template>
-    <v-col cols="4" >
+    <v-col cols="4">
         <v-card @click="openPhoto">
-            <v-card-title>{{photo.title}}</v-card-title>
+            <v-card-title>{{ photo.title }}</v-card-title>
             <v-card-text>
-                <v-img
-                    width="200"
-                    height="200"
-                    :src="photo.url"
-                />
+                <v-img width="200" height="200" :src="photo.url" />
             </v-card-text>
         </v-card>
     </v-col>
 </template>
 
 <script>
-import {mapMutations} from 'vuex'
+import { mapMutations } from "vuex";
 export default {
     props: {
         photo: {
             type: Object,
-            required: true
-        }
+            required: true,
+        },
     },
     methods: {
         ...mapMutations(["setCurrentPhoto", "showDialog", "hideDialog"]),
         openPhoto() {
-            this.setCurrentPhoto(this.photo)
-            this.showDialog()
-        }
-    }
-}
+            this.setCurrentPhoto(this.photo);
+            this.showDialog();
+        },
+    },
+};
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>
