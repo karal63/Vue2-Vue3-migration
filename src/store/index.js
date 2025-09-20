@@ -1,11 +1,8 @@
-import Vue from 'vue'
-import Vuex from 'vuex'
+import { createStore } from "vuex";
 import photoModule from "@/store/photoModule";
 
-Vue.use(Vuex)
-
-export default new Vuex.Store({
+export default new createStore({
     modules: {
-        photoModule
-    }
-})
+        photoModule,
+    },
+});

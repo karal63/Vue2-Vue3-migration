@@ -1,17 +1,21 @@
+<script setup>
+import { RouterLink } from "vue-router";
+</script>
+
 <template>
     <v-container fluid>
         <v-app-bar color="orange" dark>
             <v-spacer />
-            <v-btn outlined class="ml-3">
-                <router-link to="/">Главная</router-link>
-            </v-btn>
-            <v-btn outlined class="ml-3">
-                <router-link to="/photo">Фото</router-link>
-            </v-btn>
+
+            <RouterLink to="/">
+                <v-btn outlined class="ml-3">Главная</v-btn></RouterLink
+            >
+
+            <RouterLink to="/photo"
+                ><v-btn outlined class="ml-3">Фото</v-btn></RouterLink
+            >
         </v-app-bar>
     </v-container>
 </template>
-
-<script></script>
 
 <style scoped></style>

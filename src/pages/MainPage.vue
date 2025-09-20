@@ -10,7 +10,8 @@ export default {
 </script>
 
 <template>
-    <div>
+    123
+    <div style="margin-top: 100px">
         MAIN
         {{ text }}
     </div>
