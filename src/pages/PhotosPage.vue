@@ -5,6 +5,7 @@ import PhotoDialog from "@/components/photo/PhotoDialog";
 import { onMounted, ref } from "vue";
 import axios from "axios";
 import { useStore } from "../main";
+import store from "../store";
 
 export default {
     components: {
@@ -18,11 +19,11 @@ export default {
         const currentPhoto = ref({});
         const dialogVisible = ref(false);
 
-        const fetchTodo = () => {
-            axios
-                .get(`https://jsonplaceholder.typicode.com/photos?_limit=10`)
-                .then((response) => (photos.value = response.data));
-        };
+        // const fetchTodo = () => {
+        //     axios
+        //         .get(`https://jsonplaceholder.typicode.com/photos?_limit=10`)
+        //         .then((response) => (photos.value = response.data));
+        // };
 
         const addPhoto = (photo) => {
             photos.value.push(photo);
@@ -34,7 +35,7 @@ export default {
         };
 
         onMounted(() => {
-            fetchTodo();
+            // fetchTodo();
             store.dispatch("fetchPhotos");
             console.log("fetching");
         });
@@ -48,7 +49,10 @@ export default {
     <v-container>
         <PhotoForm @addPhoto="addPhoto" />
         <v-row>
-            <Photo v-for="photo in photos" :photo="photo" />
+            <Photo
+                v-for="photo in $store.getters.getAllPhotos"
+                :photo="photo"
+            />
         </v-row>
         <PhotoDialog />
     </v-container>
