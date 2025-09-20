@@ -1,3 +1,27 @@
+<script>
+import { mapMutations } from "vuex";
+import { useStore } from "../../main";
+import { toRefs } from "vue";
+export default {
+    props: {
+        photo: {
+            type: Object,
+            required: true,
+        },
+    },
+    setup(props) {
+        const store = useStore();
+        const { photo } = toRefs(props);
+
+        const openPhoto = () => {
+            store.commit("setCurrentPhoto", photo);
+            store.commit("showDialog");
+        };
+        return { openPhoto, photo };
+    },
+};
+</script>
+
 <template>
     <v-col cols="4">
         <v-card @click="openPhoto">
@@ -8,24 +32,5 @@
         </v-card>
     </v-col>
 </template>
-
-<script>
-import { mapMutations } from "vuex";
-export default {
-    props: {
-        photo: {
-            type: Object,
-            required: true,
-        },
-    },
-    methods: {
-        ...mapMutations(["setCurrentPhoto", "showDialog", "hideDialog"]),
-        openPhoto() {
-            this.setCurrentPhoto(this.photo);
-            this.showDialog();
-        },
-    },
-};
-</script>
 
 <style scoped></style>

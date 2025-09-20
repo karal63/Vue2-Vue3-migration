@@ -25,10 +25,7 @@ export default {
         };
 
         const addPhoto = (photo) => {
-            console.log("called");
-            console.log(photos.value);
             photos.value.push(photo);
-            console.log(store.dispatch("getAllPhotos"));
         };
 
         const openPhoto = (photo) => {

@@ -12,6 +12,6 @@
     </v-container>
 </template>
 
-<script setup></script>
+<script></script>
 
 <style scoped></style>
