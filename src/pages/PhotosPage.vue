@@ -25,7 +25,10 @@ export default {
         };
 
         const addPhoto = (photo) => {
+            console.log("called");
+            console.log(photos.value);
             photos.value.push(photo);
+            console.log(store.dispatch("getAllPhotos"));
         };
 
         const openPhoto = (photo) => {
@@ -39,7 +42,7 @@ export default {
             console.log("fetching");
         });
 
-        return { addPhoto, openPhoto };
+        return { addPhoto, openPhoto, photos };
     },
 };
 </script>
@@ -48,13 +51,11 @@ export default {
     <v-container>
         <PhotoForm @addPhoto="addPhoto" />
         <v-row>
-            <Photo
-                v-for="photo in $store.getters.getAllPhotos"
-                :photo="photo"
-            />
+            <Photo v-for="photo in photos" :photo="photo" />
         </v-row>
         <PhotoDialog />
     </v-container>
 </template>
+<!-- $store.getters.getAllPhotos changed to photos -->
 
 <style scoped></style>
