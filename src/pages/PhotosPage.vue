@@ -1,7 +1,7 @@
 <script setup>
-import Photo from "@/components/photo/Photo";
-import PhotoForm from "@/components/photo/PhotoForm";
-import PhotoDialog from "@/components/photo/PhotoDialog";
+import Photo from "@/components/photo/Photo.vue";
+import PhotoForm from "@/components/photo/PhotoForm.vue";
+import PhotoDialog from "../components/photo/PhotoDialog.vue";
 import { onMounted, ref } from "vue";
 import { useGlobalStore } from "../store/globalStore";
 
