@@ -1,24 +1,13 @@
-<script>
-import { mapMutations } from "vuex";
+<script setup>
 import { useStore } from "../../main";
-import { toRefs } from "vue";
-export default {
-    props: {
-        photo: {
-            type: Object,
-            required: true,
-        },
-    },
-    setup(props) {
-        const store = useStore();
-        const { photo } = toRefs(props);
 
-        const openPhoto = () => {
-            store.commit("setCurrentPhoto", photo);
-            store.commit("showDialog");
-        };
-        return { openPhoto, photo };
-    },
+const props = defineProps(["photo"]);
+
+const store = useStore();
+
+const openPhoto = () => {
+    store.commit("setCurrentPhoto", props.photo);
+    store.commit("showDialog");
 };
 </script>
 

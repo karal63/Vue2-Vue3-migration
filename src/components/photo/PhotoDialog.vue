@@ -1,27 +1,19 @@
-<script>
+<script setup>
 import { computed } from "vue";
 import { useStore } from "../../main";
 
-export default {
-    setup() {
-        const store = useStore();
+const store = useStore();
 
-        console.log(store.getters);
+const full_title = computed(
+    () => `Название фотографии - ${store.getters.getCurrentPhoto.title}`
+);
 
-        const full_title = computed(
-            () => `Название фотографии - ${store.getters.getCurrentPhoto.title}`
-        );
-
-        const dialogVisible = computed({
-            get: () => store.getters.getDialogVisible,
-            set: (val) => {
-                store.commit(val ? "showDialog" : "hideDialog");
-            },
-        });
-
-        return { full_title, store, dialogVisible };
+const dialogVisible = computed({
+    get: () => store.getters.getDialogVisible,
+    set: (val) => {
+        store.commit(val ? "showDialog" : "hideDialog");
     },
-};
+});
 </script>
 
 <template>

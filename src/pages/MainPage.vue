@@ -1,12 +1,7 @@
-<script>
+<script setup>
 import { ref } from "vue";
 
-export default {
-    setup() {
-        const text = ref("checking if composition API works");
-        return { text };
-    },
-};
+const text = ref("checking if composition API works");
 </script>
 
 <template>

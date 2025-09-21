@@ -1,26 +1,22 @@
-<script>
+<script setup>
 import { ref } from "vue";
 
-export default {
-    setup(_, { emit }) {
-        const title = ref("");
-        const img = ref(null);
+const emit = defineEmits(["addPhoto"]);
 
-        const addPhoto = () => {
-            const reader = new FileReader();
-            reader.onload = () => {
-                let photo = {
-                    id: Date.now(),
-                    title: title.value,
-                    url: reader.result,
-                };
-                emit("addPhoto", photo);
-            };
-            reader.readAsDataURL(img.value);
+const title = ref("");
+const img = ref(null);
+
+const addPhoto = () => {
+    const reader = new FileReader();
+    reader.onload = () => {
+        let photo = {
+            id: Date.now(),
+            title: title.value,
+            url: reader.result,
         };
-
-        return { addPhoto, title, img };
-    },
+        emit("addPhoto", photo);
+    };
+    reader.readAsDataURL(img.value);
 };
 </script>
 
