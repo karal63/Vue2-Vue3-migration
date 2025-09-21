@@ -12,14 +12,21 @@ export default {
             () => `Название фотографии - ${store.getters.getCurrentPhoto.title}`
         );
 
-        return { full_title, store };
+        const dialogVisible = computed({
+            get: () => store.getters.getDialogVisible,
+            set: (val) => {
+                store.commit(val ? "showDialog" : "hideDialog");
+            },
+        });
+
+        return { full_title, store, dialogVisible };
     },
 };
 </script>
 
 <template>
     <v-dialog
-        v-model="store.getters.getDialogVisible"
+        v-model="dialogVisible"
         max-width="600"
         @click:outside="store.commit('hideDialog')"
     >

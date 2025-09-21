@@ -28,8 +28,8 @@ export default {
         getCurrentPhoto: (state) => state.currentPhoto,
     },
     actions: {
-        fetchPhotos(context) {
-            axios
+        async fetchPhotos(context) {
+            await axios
                 .get(`https://jsonplaceholder.typicode.com/photos?_limit=10`)
                 .then((response) => context.commit("setPhotos", response.data));
         },

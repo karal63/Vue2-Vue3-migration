@@ -4,7 +4,7 @@ import { RouterLink } from "vue-router";
 
 <template>
     <v-container fluid>
-        <v-app-bar color="orange" dark>
+        <v-app-bar class="bg-orange" dark>
             <v-spacer />
 
             <RouterLink to="/">

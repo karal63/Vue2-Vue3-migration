@@ -32,8 +32,10 @@ export default {
             dialogVisible.value = true;
         };
 
-        onMounted(() => {
-            store.dispatch("fetchPhotos");
+        onMounted(async () => {
+            await store.dispatch("fetchPhotos");
+            console.log(store.getters.getAllPhotos);
+            photos.value = store.getters.getAllPhotos;
             console.log("fetching");
         });
 
@@ -46,7 +48,7 @@ export default {
     <v-container>
         <PhotoForm @addPhoto="addPhoto" />
         <v-row>
-            <Photo v-for="photo in store.getters.getAllPhotos" :photo="photo" />
+            <Photo v-for="photo in photos" :photo="photo" />
         </v-row>
         <PhotoDialog />
     </v-container>

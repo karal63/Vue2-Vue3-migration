@@ -25,11 +25,11 @@ export default {
 </script>
 
 <template>
-    <v-container>
+    <v-container style="margin-top: 50px">
         <v-row class="d-flex">
             <v-text-field v-model="title" />
             <v-file-input v-model="img" />
-            <v-btn @click="addPhoto">Добавить</v-btn>
+            <v-btn color="white" @click="addPhoto">Добавить</v-btn>
         </v-row>
     </v-container>
 </template>
