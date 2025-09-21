@@ -3,9 +3,9 @@ import Photo from "@/components/photo/Photo";
 import PhotoForm from "@/components/photo/PhotoForm";
 import PhotoDialog from "@/components/photo/PhotoDialog";
 import { onMounted, ref } from "vue";
-import { useStore } from "../main";
+import { useGlobalStore } from "../store/globalStore";
 
-const store = useStore();
+const globalStore = useGlobalStore();
 const photos = ref([]);
 
 const addPhoto = (photo) => {
@@ -13,8 +13,8 @@ const addPhoto = (photo) => {
 };
 
 onMounted(async () => {
-    await store.dispatch("fetchPhotos");
-    photos.value = store.getters.getAllPhotos;
+    await globalStore.fetchPhotos();
+    photos.value = globalStore.photos;
 });
 </script>
 

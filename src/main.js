@@ -2,8 +2,13 @@ import { createApp } from "vue";
 import App from "./App.vue";
 import vuetify from "./plugins/vuetify";
 import router from "@/router";
-import store from "./store";
+import { createPinia } from "pinia";
 
-createApp(App).use(vuetify).use(router).mount("#app");
+const app = createApp(App);
+const pinia = createPinia();
 
-export const useStore = () => store;
+app.use(vuetify);
+app.use(router);
+app.use(pinia);
+
+app.mount("#app");

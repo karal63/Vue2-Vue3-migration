@@ -1,17 +1,21 @@
 <script setup>
 import { computed } from "vue";
-import { useStore } from "../../main";
+import { useGlobalStore } from "../../store/globalStore";
 
-const store = useStore();
+const globalStore = useGlobalStore();
 
 const full_title = computed(
-    () => `Название фотографии - ${store.getters.getCurrentPhoto.title}`
+    () => `Название фотографии - ${globalStore.currentPhoto.title}`
 );
 
 const dialogVisible = computed({
-    get: () => store.getters.getDialogVisible,
+    get: () => globalStore.dialogVisible,
     set: (val) => {
-        store.commit(val ? "showDialog" : "hideDialog");
+        if (val) {
+            globalStore.showDialog();
+        } else {
+            globalStore.hideDialog();
+        }
     },
 });
 </script>
@@ -20,12 +24,12 @@ const dialogVisible = computed({
     <v-dialog
         v-model="dialogVisible"
         max-width="600"
-        @click:outside="store.commit('hideDialog')"
+        @click:outside="globalStore.hideDialog"
     >
         <v-card>
             <v-card-title>{{ full_title }}</v-card-title>
             <v-card-text>
-                <v-img :src="store.getters.getCurrentPhoto.url" />
+                <v-img :src="globalStore.currentPhoto.url" />
             </v-card-text>
         </v-card>
     </v-dialog>

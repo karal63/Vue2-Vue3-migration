@@ -1,13 +1,13 @@
 <script setup>
-import { useStore } from "../../main";
+import { useGlobalStore } from "../../store/globalStore";
 
 const props = defineProps(["photo"]);
 
-const store = useStore();
+const globalStore = useGlobalStore();
 
 const openPhoto = () => {
-    store.commit("setCurrentPhoto", props.photo);
-    store.commit("showDialog");
+    globalStore.setCurrentPhoto(props.photo);
+    globalStore.showDialog();
 };
 </script>
 
