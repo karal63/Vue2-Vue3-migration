@@ -1,9 +1,14 @@
-<script setup>
+<script setup lang="ts">
+import { ref } from "vue";
 import { useGlobalStore } from "../../store/globalStore";
 
-const props = defineProps(["photo"]);
+const props = defineProps<{
+    photo: Object;
+}>();
 
 const globalStore = useGlobalStore();
+
+const text = ref<number>(123);
 
 const openPhoto = () => {
     globalStore.setCurrentPhoto(props.photo);
